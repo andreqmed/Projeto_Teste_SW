@@ -42,3 +42,14 @@ Durante a revisão e auditoria do material gerado inicialmente com apoio de IA, 
 4. **Formato de `DEFEITOS.md` e `PLANO-DE-TESTES.md` fora do padrão exigido no enunciado:**
    - **Problema gerado inicialmente:** A primeira versão gerada trazia texto genérico e descritivo, sem listar uma linha por falha em `DEFEITOS.md` e sem mapear explicitamente, para cada método, as classes de equivalência válidas/inválidas, os valores-limite e o teste correspondente em `PLANO-DE-TESTES.md`.
    - **Correção:** Ambos os arquivos foram reescritos em tabelas estruturadas seguindo rigorosamente as instruções da página 2 do enunciado.
+
+
+---
+
+## 4. Fases 2 e 3 — Apoio de IA
+
+Para a Fase 2, foi solicitado apoio para interpretar a atualização do professor, integrar o código-fonte sem modificar `RegrasBiblioteca`, identificar os nós predicados dos três métodos exigidos, estruturar os grafos de fluxo, calcular a complexidade ciclomática e propor testes adicionais de cobertura. Foram aproveitados os arquivos de integração, os testes em `CoberturaCaixaBrancaTest` e a documentação inicial em `CAIXA-BRANCA.md`. A equipe ainda deve executar JaCoCo, conferir os percentuais reais, confirmar os caminhos e completar as medições.
+
+Para a Fase 3, foi solicitado apoio para decompor R1–R8 em testes JUnit 5 e implementar `FilaReservas` com prioridade para professores, ordem de chegada, limite de cinco reservas, prevenção de duplicidade, cancelamento, posição e validação de entradas. Foi aproveitada a classe `FilaReservasTest`, a implementação correspondente e o histórico com commits identificados por `[red]`, `[green]` e `[refactor]`.
+
+**Revisão humana necessária:** conferir cada regra do enunciado, executar `mvn clean test`, analisar as falhas da Fase 1 que permanecem esperadas contra a implementação defeituosa fornecida e validar o relatório JaCoCo. A implementação da FilaReservas também deve ser revisada pela equipe e confrontada com os testes de aceitação do professor.
