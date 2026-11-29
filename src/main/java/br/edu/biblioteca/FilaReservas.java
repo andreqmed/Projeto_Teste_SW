@@ -23,20 +23,7 @@ public class FilaReservas {
         if (reservas.size() >= CAPACIDADE_MAXIMA) {
             throw new IllegalStateException("fila de reservas cheia");
         }
-
-        Reserva nova = new Reserva(usuario, tipo);
-        if (tipo == TipoUsuario.PROFESSOR) {
-            int primeiraPosicaoDeAluno = reservas.size();
-            for (int i = 0; i < reservas.size(); i++) {
-                if (reservas.get(i).tipo() == TipoUsuario.ALUNO) {
-                    primeiraPosicaoDeAluno = i;
-                    break;
-                }
-            }
-            reservas.add(primeiraPosicaoDeAluno, nova);
-        } else {
-            reservas.add(nova);
-        }
+        inserirPorPrioridade(new Reserva(usuario, tipo));
     }
 
     public int tamanho() {
@@ -64,6 +51,21 @@ public class FilaReservas {
             return Optional.empty();
         }
         return Optional.of(reservas.remove(0).usuario());
+    }
+
+    private void inserirPorPrioridade(Reserva nova) {
+        if (nova.tipo() == TipoUsuario.ALUNO) {
+            reservas.add(nova);
+            return;
+        }
+        int primeiraPosicaoDeAluno = reservas.size();
+        for (int i = 0; i < reservas.size(); i++) {
+            if (reservas.get(i).tipo() == TipoUsuario.ALUNO) {
+                primeiraPosicaoDeAluno = i;
+                break;
+            }
+        }
+        reservas.add(primeiraPosicaoDeAluno, nova);
     }
 
     private void validarDados(String usuario, TipoUsuario tipo) {
