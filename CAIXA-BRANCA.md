@@ -96,7 +96,7 @@ flowchart TD
 |---|---|---|
 | P1 | Array nulo → exceção | `MultaTotalCentavosTest.arrayNuloLancaIllegalArgumentException` |
 | P2 | Array vazio → laço não entra → teto não atingido | `CoberturaCaixaBrancaTest.multaTotalDeListaVaziaDeveSerZero` |
-| P3 | Laço executa → teto não atingido | `CoberturaCaixaBrancaTest.multaTotalDeUmEmprestimoDeveIncluirPrimeiroElemento` (também evidencia o índice inicial incorreto) |
+| P3 | Laço executa → teto não atingido | `MultaTotalCentavosTest.calculaMultaTotalCorretamente` (`{1, 2}`; o primeiro elemento é ignorado pela implementação atual) |
 | P4 | Laço executa → teto ultrapassado | `CoberturaCaixaBrancaTest.multaTotalAcimaDoTetoDeveRetornarTetoDeCemReais` |
 
 ## 3. Observações sobre os caminhos e defeitos
