@@ -101,3 +101,19 @@ Embora a tabela acima liste cada uma das 67 falhas individualmente, a análise d
 6. **`multaTotalCentavos`**:
    - Ignora o primeiro elemento do array (`dias[0]`): arrays de 1 elemento (`[1]`, `[2]`, `[4]`, `[14]`) retornam `0`, e arrays com mais elementos somam apenas do índice 1 em diante (ex.: `[30, 1]` retorna `100`, `[1, 2]` retorna `200`, falhas #49 a #64).
    - Não lança `IllegalArgumentException` quando há elementos negativos no array (falhas #65 a #67).
+
+
+---
+
+## 3. Fase 2 — Confirmação por inspeção de caixa-branca
+
+O código-fonte liberado em `atualizacao-fase2` foi comparado com o Anexo A. A inspeção confirmou que a implementação contém defeitos correspondentes a falhas já registradas na Fase 1, especialmente:
+
+- `prazoDias`: o caso padrão retorna 10 dias, embora VISITANTE deva receber 7.
+- `dataDevolucao`: o ajuste para domingo verifica o dia da retirada, em vez do dia calculado para devolução.
+- `multaCentavos`: carência do professor subtrai 2 dias; a segunda faixa começa no limite incorreto; não há validação de atraso negativo nem aplicação do teto individual.
+- `podeEmprestar`: limite de empréstimos usa comparação inclusiva, a combinação da multa/atraso não corresponde às três condições simultâneas e multa negativa não é validada.
+- `podeRenovar`: visitante pode renovar e o máximo de professor está configurado como 4 em vez de 3.
+- `multaTotalCentavos`: o laço começa no índice 1, o teto aplicado é 5000 em vez de 10000 e valores negativos não são rejeitados corretamente.
+
+Essas constatações são confirmação estática dos defeitos já listados acima, não novas falhas de execução. Nenhum novo defeito distinto foi acrescentado como se tivesse sido executado. Os testes adicionais da Fase 2 estão em `CoberturaCaixaBrancaTest`; a execução contra o código-fonte e a contagem de eventuais falhas novas ainda precisam ser validadas localmente com Maven.
