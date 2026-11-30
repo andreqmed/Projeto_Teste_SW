@@ -2,34 +2,37 @@
 
 ## 1. Escopo e procedimento
 
-A análise considera o código original liberado em `atualizacao-fase2`, integrado em `src/main/java/br/edu/biblioteca`. Conforme o LEIAME da atualização, `RegrasBiblioteca` foi mantida sem correções: os testes avaliam o comportamento da implementação, inclusive seus defeitos.
+A análise considera o código original liberado pelo professor e integrado em `src/main/java/br/edu/biblioteca`. A classe `RegrasBiblioteca` não deve ser corrigida nesta atividade: os testes avaliam a implementação fornecida.
 
-O `pom.xml` foi atualizado com JaCoCo 0.8.12. Para gerar o relatório local:
+Execute localmente:
 
-```bash
+```powershell
 mvn clean test
 ```
 
-O relatório HTML é gerado em `target/site/jacoco/index.html`.
+O JaCoCo gera o relatório HTML em `target/site/jacoco/index.html` e o XML em `target/site/jacoco/jacoco.xml`.
 
-**Medições:** não foi possível executar Maven/JaCoCo no ambiente em que esta alteração foi preparada (Maven não está instalado e o ambiente não conseguiu acessar o GitHub para clonar o repositório). Por isso, os percentuais de cobertura antes/depois não são informados aqui como se tivessem sido medidos. Após executar `mvn clean test`, preencher a tabela com os valores apresentados pelo JaCoCo para `RegrasBiblioteca`.
+**Medições de cobertura:** os percentuais abaixo permanecem pendentes porque não tenho acesso ao relatório gerado no computador local. Não devem ser estimados. Preencha com os valores da classe `RegrasBiblioteca` no relatório JaCoCo, para instruções e ramos.
 
 | Momento | Cobertura de instruções | Cobertura de ramos |
 |---|---:|---:|
 | Suíte da Fase 1, antes dos testes adicionais | Pendente de medição | Pendente de medição |
-| Suíte completa, após testes da Fase 2 | Pendente de medição | Pendente de medição |
+| Suíte completa, após os testes adicionais da Fase 2 | Pendente de medição | Pendente de medição |
 
-Testes adicionais de cobertura: `CoberturaCaixaBrancaTest`. Eles exercitam a condição combinada de multa e atraso em `podeEmprestar`, os caminhos de lista vazia/um elemento e o ramo de teto de `multaTotalCentavos`.
+Os testes adicionais estão em `CoberturaCaixaBrancaTest`. Eles exercitam a combinação de multa e atraso em `podeEmprestar`, a lista vazia e o laço de `multaTotalCentavos`, além dos caminhos do primeiro elemento e do teto total.
 
 ## 2. Complexidade ciclomática e conjuntos-base
 
-Convenção do enunciado: cada `if`, `for`, `while`, `case` e operador ternário é um nó predicado. Operadores `&&` e `||` e chamadas a outros métodos não acrescentam nós predicados.
+Convenção do enunciado: cada `if`, `for`, `while`, `case` e operador ternário é contado como nó predicado. Operadores `&&` e `||` e chamadas a métodos não acrescentam nós predicados.
 
-A fórmula geral é (V(G)=E-N+2P), com (P=1) para cada grafo conectado. Também se usa (V(G)=D+1), em que (D) é o número de nós predicados, e a contagem de regiões do grafo.
+Para cada grafo conectado (`P = 1`), são usadas as três fórmulas:
+- `V(G) = E - N + 2P`;
+- `V(G) = D + 1`, em que `D` é o número de nós predicados;
+- número de regiões do grafo.
 
 ### 2.1. `multaCentavos`
 
-Predicados: (1) tipo é PROFESSOR?; (2) dias cobrados são menores ou iguais a 11? Portanto, (V(G)=2+1=3).
+Predicados: (1) tipo é `PROFESSOR`?; (2) dias cobrados são menores ou iguais a 11? Portanto, `V(G) = 2 + 1 = 3`.
 
 ```mermaid
 flowchart TD
@@ -44,15 +47,17 @@ flowchart TD
     G --> H
 ```
 
-| Caminho | Sequência | Caso de teste representativo |
+| Caminho-base | Sequência de decisões | Teste representativo |
 |---|---|---|
-| P1 | Professor → primeira faixa | `MultaCentavosTest.multaCorretaParaProfessor` (4 dias) |
-| P2 | Professor → segunda faixa | `MultaCentavosTest.multaCorretaParaProfessor` (14 dias) |
-| P3 | Não professor → primeira faixa | `MultaCentavosTest.multaCorretaParaAlunoEVisitante` (5 dias) |
+| P1 | Professor → primeira faixa (`true, true`) | `MultaCentavosTest.multaCorretaParaProfessor` — caso de 4 dias |
+| P2 | Não professor → primeira faixa (`false, true`) | `MultaCentavosTest.multaCorretaParaAlunoEVisitante` — ALUNO, 5 dias |
+| P3 | Não professor → segunda faixa (`false, false`) | `MultaCentavosTest.multaCorretaParaAlunoEVisitante` — ALUNO, 12 dias |
+
+O conjunto-base contém três caminhos independentes, igual a `V(G) = 3`. Os métodos indicados são parametrizados; os valores citados identificam os casos correspondentes.
 
 ### 2.2. `podeRenovar`
 
-Predicados: (1) tipo é PROFESSOR? (operador ternário); (2) condição booleana de renovação `renovacoesFeitas < maximo && !possuiReserva && !emAtraso`. Pela convenção da disciplina, os operadores `&&` não são contados separadamente. Logo, (V(G)=2+1=3).
+Predicados: (1) tipo é `PROFESSOR`? (operador ternário); (2) condição booleana final de renovação. Pela convenção do enunciado, os operadores `&&` não são contados separadamente. Logo, `V(G) = 2 + 1 = 3`.
 
 ```mermaid
 flowchart TD
@@ -65,17 +70,17 @@ flowchart TD
     E -- Não --> G([Retorna false])
 ```
 
-| Caminho | Sequência | Caso de teste representativo |
+| Caminho-base | Sequência de decisões | Teste representativo |
 |---|---|---|
-| P1 | Professor → condição final verdadeira | `PodeRenovarTest.renovacaoPermitidaAbaixoDoLimite` (PROFESSOR, 1) |
-| P2 | Não professor → condição final verdadeira | `PodeRenovarTest.renovacaoPermitidaAbaixoDoLimite` (ALUNO, 1) |
-| P3 | Não professor → condição final falsa | `PodeRenovarTest.renovacaoNegadaQuandoExisteReserva` (ALUNO) |
+| P1 | Professor → condição final verdadeira | `PodeRenovarTest.renovacaoPermitidaAbaixoDoLimite` — PROFESSOR, 1 renovação |
+| P2 | Não professor → condição final verdadeira | `PodeRenovarTest.renovacaoPermitidaAbaixoDoLimite` — ALUNO, 1 renovação |
+| P3 | Não professor → condição final falsa | `PodeRenovarTest.renovacaoNegadaQuandoExisteReserva` — ALUNO com reserva |
 
-Observação: a classe VISITANTE percorre o caminho de não professor e evidencia defeito funcional: a implementação atual permite sua renovação em certas entradas, embora a especificação proíba.
+O conjunto-base contém três caminhos independentes, igual a `V(G) = 3`. VISITANTE percorre o ramo de não professor; permitir renovação para visitante é um defeito funcional em relação à especificação.
 
 ### 2.3. `multaTotalCentavos`
 
-Predicados: (1) array é nulo?; (2) condição do `for`; (3) total ultrapassa o teto? Portanto, (V(G)=3+1=4).
+Predicados: (1) array é nulo?; (2) condição do `for`; (3) total ultrapassa o teto de 10000? Portanto, `V(G) = 3 + 1 = 4`.
 
 ```mermaid
 flowchart TD
@@ -87,25 +92,36 @@ flowchart TD
     E --> D
     D -- Não --> F{total > 10000?}
     F -- Sim --> G[total = 5000]
-    F -- Não --> H[ mantém total ]
+    F -- Não --> H[mantém total]
     G --> I([Retorna total])
     H --> I
 ```
 
-| Caminho | Sequência | Caso de teste representativo |
+| Caminho-base | Sequência de decisões | Teste representativo |
 |---|---|---|
 | P1 | Array nulo → exceção | `MultaTotalCentavosTest.arrayNuloLancaIllegalArgumentException` |
-| P2 | Array vazio → laço não entra → teto não atingido | `CoberturaCaixaBrancaTest.multaTotalDeListaVaziaDeveSerZero` |
-| P3 | Laço executa → teto não atingido | `MultaTotalCentavosTest.calculaMultaTotalCorretamente` (`{1, 2}`; o primeiro elemento é ignorado pela implementação atual) |
+| P2 | Array não nulo vazio → laço não executa → teto não atingido | `CoberturaCaixaBrancaTest.multaTotalDeListaVaziaDeveSerZero` |
+| P3 | Laço executa → teto não atingido | `MultaTotalCentavosTest.calculaMultaTotalCorretamente` — ALUNO, `{1, 2}` |
 | P4 | Laço executa → teto ultrapassado | `CoberturaCaixaBrancaTest.multaTotalAcimaDoTetoDeveRetornarTetoDeCemReais` |
 
-## 3. Observações sobre os caminhos e defeitos
+O conjunto-base contém quatro caminhos independentes, igual a `V(G) = 4`. Atenção: o código fornecido inicia o laço em `i = 1`, ignorando o primeiro elemento. Além disso, quando o total ultrapassa 10000, atribui 5000. Esses comportamentos são defeitos da implementação avaliada, não a regra esperada.
 
-A análise estática do código confirma defeitos já revelados pela suíte de caixa-preta, entre eles: início do laço de `multaTotalCentavos` no índice 1, atribuição de 5000 quando o teto total deveria ser 10000, limite de renovação de professor igual a 4 e ausência de algumas validações previstas no Anexo A. Esses defeitos não foram corrigidos, conforme orientação expressa do professor.
+## 3. Defeitos confirmados por inspeção
 
-## 4. Pendências de validação
+A inspeção estática confirma defeitos que já haviam sido detectados pelos testes de caixa-preta da Fase 1:
 
-- Executar `mvn clean test` em ambiente com JDK 17+ e Maven.
-- Conferir os percentuais reais de instruções e ramos no relatório JaCoCo e preencher a tabela da seção 1.
-- Confirmar no relatório se todos os ramos de `RegrasBiblioteca` foram cobertos; caso reste algum ramo, registrar aqui a justificativa específica.
-- Conferir o número de falhas de testes contra o código liberado e atualizar `DEFEITOS.md` somente com falhas novas desta fase, sem duplicar registros da Fase 1.
+- `prazoDias`: o caso padrão retorna 10 dias, embora VISITANTE deva receber 7;
+- `dataDevolucao`: o ajuste para domingo verifica o dia da retirada, em vez do dia calculado para devolução;
+- `multaCentavos`: a carência do professor subtrai 2 dias; a fronteira da segunda faixa está incorreta; não há validação de atraso negativo nem aplicação do teto individual;
+- `podeEmprestar`: o limite de empréstimos usa comparação inclusiva, a condição de multa/atraso diverge da especificação e multa negativa não é validada;
+- `podeRenovar`: visitante pode renovar e o máximo configurado para professor é 4 em vez de 3;
+- `multaTotalCentavos`: o laço começa no índice 1, o teto aplicado é 5000 em vez de 10000 e valores negativos não são rejeitados corretamente.
+
+Essas constatações são confirmações estáticas de defeitos previamente registrados na Fase 1. Não devem ser contabilizadas novamente como novos defeitos apenas por terem sido observadas na Fase 2.
+
+## 4. Validação pendente
+
+- Executar `mvn clean test` localmente e guardar o relatório JaCoCo.
+- Preencher a tabela da seção 1 com os percentuais reais de instruções e ramos da classe `RegrasBiblioteca`.
+- Conferir no relatório se todos os ramos foram cobertos; justificar individualmente qualquer ramo não coberto.
+- Confirmar a cobertura antes/depois executando a suíte da Fase 1 isoladamente e, depois, a suíte completa. Não usar o percentual da suíte completa como se fosse a medição anterior.
