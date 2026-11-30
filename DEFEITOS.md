@@ -117,3 +117,22 @@ O código-fonte liberado em `atualizacao-fase2` foi comparado com o Anexo A. A i
 - `multaTotalCentavos`: o laço começa no índice 1, o teto aplicado é 5000 em vez de 10000 e valores negativos não são rejeitados corretamente.
 
 Essas constatações são confirmação estática dos defeitos já listados acima, não novas falhas de execução. Nenhum novo defeito distinto foi acrescentado como se tivesse sido executado. Os testes adicionais da Fase 2 estão em `CoberturaCaixaBrancaTest`; a execução contra o código-fonte e a contagem de eventuais falhas novas ainda precisam ser validadas localmente com Maven.
+
+
+## 4. Fase 2 — Resultado dos testes adicionais
+
+Na execução local informada para a Fase 2, a suíte completa apresentou 163 testes executados, 69 falhas, nenhum erro e nenhum teste ignorado. A distribuição dos testes adicionados foi:
+
+| Classe | Testes executados | Falhas |
+|---|---:|---:|
+| `CoberturaCaixaBrancaTest` | 4 | 2 |
+| `FilaReservasTest` | 9 | 0 |
+
+As duas falhas de `CoberturaCaixaBrancaTest` foram:
+
+1. `multaTotalDeUmEmprestimoDeveIncluirPrimeiroElemento`: esperado 4000, obtido 0. Confirma que o laço de `multaTotalCentavos` ignora o primeiro elemento do array.
+2. `multaTotalAcimaDoTetoDeveRetornarTetoDeCemReais`: esperado 10000, obtido 5000. Confirma que o código atribui o teto individual de 5000 quando o teto total de 10000 é ultrapassado.
+
+Essas duas falhas são evidências adicionais da execução de caixa-branca, mas **não representam dois defeitos novos e distintos**: ambas confirmam problemas já registrados na tabela da Fase 1 (especialmente os itens 49–58). Portanto, não foram adicionadas como novas linhas de defeitos. Os nove testes de `FilaReservasTest` passaram nessa execução.
+
+A contagem total de falhas não deve ser interpretada como 69 defeitos distintos: testes diferentes podem revelar o mesmo defeito, e uma falha é uma observação de teste, não necessariamente uma causa independente.
