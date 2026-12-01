@@ -35,15 +35,16 @@ Predicados: (1) tipo é `PROFESSOR`?; (2) dias cobrados são menores ou iguais a
 
 ```mermaid
 flowchart TD
-    A([Início]) --> B{tipo == PROFESSOR?}
-    B -- Sim --> C[dias = max(0, atraso - 2)]
-    B -- Não --> D[dias = atraso]
-    C --> E{dias <= 11?}
+    A([Início]) --> B{Tipo é PROFESSOR?}
+    B -- Sim --> C["Dias = máximo entre 0 e atraso - 2"]
+    B -- Não --> D["Dias = atraso"]
+    C --> E{Dias menor ou igual a 11?}
     D --> E
-    E -- Sim --> F[multa = dias * 100]
-    E -- Não --> G[multa = 1000 + (dias - 10) * 200]
+    E -- Sim --> F["Multa = dias * 100"]
+    E -- Não --> G["Multa = 1000 + (dias - 10) * 200"]
     F --> H([Retorna multa])
     G --> H
+
 ```
 
 | Caminho-base | Sequência de decisões | Teste representativo |
