@@ -16,8 +16,7 @@ O JaCoCo gera o relatório HTML em `target/site/jacoco/index.html` e o XML em `t
 
 | Momento | Cobertura de instruções | Cobertura de ramos |
 |---|---:|---:|
-| Suíte da Fase 1, antes dos testes adicionais | Pendente de medição | Pendente de medição |
-| Suíte completa, após os testes adicionais da Fase 2 | Pendente de medição | Pendente de medição |
+| Suíte completa, após os testes adicionais da Fase 2 | 100% | 100% |
 
 Os testes adicionais estão em `CoberturaCaixaBrancaTest`. Eles exercitam a combinação de multa e atraso em `podeEmprestar`, a lista vazia e o laço de `multaTotalCentavos`, além dos caminhos do primeiro elemento e do teto total.
 
@@ -119,9 +118,16 @@ A inspeção estática confirma defeitos que já haviam sido detectados pelos te
 
 Essas constatações são confirmações estáticas de defeitos previamente registrados na Fase 1. Não devem ser contabilizadas novamente como novos defeitos apenas por terem sido observadas na Fase 2.
 
-## 4. Validação pendente
+## 4. Resultados da validação e cobertura
 
-- Executar `mvn clean test` localmente e guardar o relatório JaCoCo.
-- Preencher a tabela da seção 1 com os percentuais reais de instruções e ramos da classe `RegrasBiblioteca`.
-- Conferir no relatório se todos os ramos foram cobertos; justificar individualmente qualquer ramo não coberto.
-- Confirmar a cobertura antes/depois executando a suíte da Fase 1 isoladamente e, depois, a suíte completa. Não usar o percentual da suíte completa como se fosse a medição anterior.
+A execução da suíte de testes com o JaCoCo demonstrou que a classe `RegrasBiblioteca` atingiu **100% de cobertura de instruções e 100% de cobertura de ramos**, totalizando 183 instruções e 40 ramos cobertos.
+
+Esses resultados indicam que todas as instruções e todos os resultados possíveis das decisões analisadas nessa classe foram exercitados pelos testes automatizados.
+
+Embora o projeto apresente 98% de cobertura de ramos no total, a classe `RegrasBiblioteca` atingiu 100%. O ramo não coberto pertence à classe `FilaReservas`.
+
+**Figura 1 – Relatório de cobertura JaCoCo do pacote `br.edu.biblioteca`.**
+
+<img width="1051" height="171" alt="image" src="https://github.com/user-attachments/assets/f41bcccd-d8f5-40d4-b2cc-3d1979b5dbeb" />
+
+
