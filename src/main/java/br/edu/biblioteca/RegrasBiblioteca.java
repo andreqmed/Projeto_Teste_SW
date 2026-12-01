@@ -56,7 +56,7 @@ public class RegrasBiblioteca {
             dias = Math.max(0, diasAtraso - 2);
         }
         int multa;
-        if (dias <= 11) {
+        if (dias <= 10) {
             multa = dias * 100;
         } else {
             multa = 1000 + (dias - 10) * 200;
