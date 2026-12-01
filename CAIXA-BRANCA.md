@@ -25,7 +25,7 @@ Os testes adicionais estão em `CoberturaCaixaBrancaTest`. Eles exercitam a comb
 Convenção do enunciado: cada `if`, `for`, `while`, `case` e operador ternário é contado como nó predicado. Operadores `&&` e `||` e chamadas a métodos não acrescentam nós predicados.
 
 Para cada grafo conectado (`P = 1`), são usadas as três fórmulas:
-- `V(G) = E - N + 2P`;
+- `V(G) = E - N + 2P`;`E` é a quantidade de arestas do grafo, `N` é a quantidade de nós e `P` quantidade de componentes conectados do grafo.
 - `V(G) = D + 1`, em que `D` é o número de nós predicados;
 - número de regiões do grafo.
 
